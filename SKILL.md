@@ -48,8 +48,8 @@ docs/            设计规范（与 references/design-system 相同）
    - 选组件 → [PC 组件索引](references/design-system/components/README.md) / [移动端组件索引](references/design-system/mobile/README.md)
    - token → [tokens.md](references/design-system/components/tokens.md)
 3. **改 / 建页面**：按 [new-page-guide](references/overview/new-page-guide.md)（数据层 → 路由菜单 → 视图 → 新组件同步文档与画廊）。**优先复用现有页面和组件**。
-4. **门禁**：[quality-gates](references/overview/quality-gates.md)。`preview.sh` 默认会跑 token 同步 + 所选端 demo 构建。
-5. **预览**：`scripts/preview.sh <工程目录> [pc|mobile|both]`，输出 PC / 移动端 / 画廊 / 主要页面的预览链接（见 [preview-and-delivery](references/overview/preview-and-delivery.md)）。
+4. **门禁**：[quality-gates](references/overview/quality-gates.md)。`preview.sh` 默认会跑 token 同步 + 所选端 demo 构建（静态版）。
+5. **预览**：`scripts/preview.sh <工程目录> [pc|mobile|both] [--dev]`，默认构建静态版并托管（避免 dev 模式下 `gtm-*.vue` 被浏览器内容拦截器拦截导致空白页；`--dev` 才用热更新），输出 PC / 移动端 / 画廊 / 主要页面的预览链接（见 [preview-and-delivery](references/overview/preview-and-delivery.md)）。
 6. **交付**：在回复里直接给**可点击的预览链接**（优先本次改动页面的直达地址），如实说明验证了什么、没验证什么。
 
 ## 铁律（违反就返工）

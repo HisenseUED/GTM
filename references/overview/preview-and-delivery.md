@@ -7,12 +7,16 @@
 ```bash
 # 在 skill 目录下（或用绝对路径）
 scripts/scaffold.sh <新工程目录>            # 首次：复制模板并安装依赖
-scripts/preview.sh <工程目录> [pc|mobile|both] [--no-gate]
+scripts/preview.sh <工程目录> [pc|mobile|both] [--dev] [--no-gate]
 scripts/preview.sh status <工程目录>        # 查看当前链接
 scripts/preview.sh stop <工程目录>          # 停止
 ```
 
-`preview.sh` 依次做：依赖缺失则安装 → 门禁（token 同步 + 所选端 demo 构建）→ 后台启动 vite（`--mode demo`，无需后端）→ 等待就绪并解析**实际端口**（默认 PC 1002、移动端 1003，被占用时自动顺延）→ 打印链接（也写入 `<工程>/.preview/links.txt`）。服务在后台常驻，脚本会正常返回。
+`preview.sh` 默认输出**静态版**，依次做：依赖缺失则安装 → token 同步 → demo 构建到 `<工程>/.preview/site/`（PC 在 `/gtm/`，移动端在 `/gtm/m/`，无需后端）→ 用一个静态服务托管（端口从 1002 起，被占用自动顺延，PC 和移动端同端口）→ 打印链接（也写入 `<工程>/.preview/links.txt`）。构建约 1–2 分钟；服务在后台常驻，脚本会正常返回。
+
+**为什么默认静态版**：dev 模式会逐个请求 `gtm-page.vue` 这类源文件，文件名带 `gtm` 会被浏览器广告 / 内容拦截器（如 Safari 内容拦截器、AdBlock）拦掉，控制台报 `ERR_BLOCKED_BY_CONTENT_BLOCKER`，页面空白。静态版文件名带哈希、请求少，不受影响。
+
+需要热更新（边改边看）时加 `--dev`，会启动 vite dev server（PC 默认 1002、移动端 1003，被占用顺延）。
 
 输出示例：
 
@@ -38,12 +42,13 @@ PC 端
 
 | 情况 | 处理 |
 | --- | --- |
-| 端口被占用 | 不用管，vite 自动顺延；以脚本打印的链接为准 |
+| 端口被占用 | 不用管，脚本自动顺延；以脚本打印的链接为准 |
+| 页面空白，控制台 `ERR_BLOCKED_BY_CONTENT_BLOCKER` | 浏览器内容拦截器拦了 `gtm` 文件名。用默认静态版（不加 `--dev`）；仍空白就对 `localhost` 关闭拦截器或换浏览器 |
 | 页面空白 | 先 `vite build --mode demo` 定位报错（dev server 不报错也可能空白），修好后刷新；不要把报错抛给 PM |
 | 预览进程意外停止 | 重新运行 `preview.sh`，确认恢复后再告知 |
 | 手机打不开局域网链接 | 确认同一 Wi-Fi、电脑防火墙放行该端口；仍不行就让 PM 在电脑上看（移动端会显示为居中的手机宽度栏） |
-| 改了代码 | dev server 热更新，刷新即可；**不要**重复 `scaffold` |
-| 想给别人看静态版 | `vite build --mode demo` 后用任意静态服务托管 `dist`（PC 放 `/gtm/`，移动端放 `/gtm/m/`） |
+| 改了代码 | 静态版需重新运行 `preview.sh` 重新构建；`--dev` 模式热更新，刷新即可。**不要**重复 `scaffold` |
+| 想给别人看静态版 | 默认就是静态版：把 `<工程>/.preview/site/` 用任意静态服务托管即可（PC 在 `/gtm/`，移动端在 `/gtm/m/`） |
 
 ## 依赖与环境
 
