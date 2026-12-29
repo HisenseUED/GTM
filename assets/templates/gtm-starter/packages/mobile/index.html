@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-cmn-Hans" style="overscroll-behavior: none; height: 100%; overflow: hidden">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="showBottomNavBar" content="false" lk-config />
+    <meta name="slideToClose" content="true" lk-config />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="screen-orientation" content="portrait" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>GTM竞价策略助手</title>
+    <script src="/config.js"></script>
+  </head>
+
+  <body>
+    <div id="mobileApp"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+<script>
+	//去掉默认菜单的禁止，允许长按文本选择内容
+  // document.addEventListener('contextmenu', function (e) {
+  //   e.preventDefault();
+  // });
+
+  // 锁定竖屏方向：飞书 App 内嵌场景需禁止横屏，避免布局错位
+  // iOS WKWebView 下 Screen Orientation API 可能不生效，需同时在飞书后台配置「仅支持竖屏」
+  try {
+    if (screen.orientation && screen.orientation.lock) {
+      screen.orientation.lock('portrait').catch(function() {});
+    }
+  } catch (e) {}
+
+  document.addEventListener(
+    'touchstart',
+    function (e) {
+      if (e.touches.length > 1) {
+        e.preventDefault();
+      }
+    },
+    { passive: false },
+  );
+
+  // 阻止 body 外层滚动：仅允许可滚动元素内部滚动
+  document.addEventListener(
+    'touchmove',
+    function (e) {
+      let el = e.target;
+      while (el && el !== document.body) {
+        const style = window.getComputedStyle(el);
+        if (
+          style.overflowY === 'auto' ||
+          style.overflowY === 'scroll' ||
+          style.overflowX === 'auto' ||
+          style.overflowX === 'scroll'
+        ) {
+          return;
+        }
+        el = el.parentElement;
+      }
+      e.preventDefault();
+    },
+    { passive: false },
+  );
+
+  let lastTouchEnd = 0;
+  document.addEventListener(
+    'touchend',
+    function (event) {
+      const now = new Date().getTime();
+      if (now - lastTouchEnd <= 300) {
+        event.preventDefault();
+      }
+      lastTouchEnd = now;
+    },
+    false,
+  );
+</script>
+<style>
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', 'HarmonyOS Sans', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input,
+  textarea,
+  button {
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+    font-family: inherit;
+  }
+  img {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+</style>

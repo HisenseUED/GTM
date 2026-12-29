@@ -1,0 +1,123 @@
+// 弹性布局
+.flex-center() {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.flex-start() {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.flex-between() {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.flex-col-center() {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.flex-col-start() {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+.flex-col-between() {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+// 文字截断
+.text-ellipsis() {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-ellipsis-multi(@lines: 2) {
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: @lines;
+  -webkit-box-orient: vertical;
+}
+
+.text-font(@fontSize,@color,@lineHeight:normal,@fontWeight:normal,@textAlign:left) {
+  /* fontSizeLargeBody */
+  /* 样式描述：主体大号字体 */
+  font-family: PingFang SC, sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: @fontSize;
+  font-weight: @fontWeight;
+  line-height: @lineHeight;
+  text-align: @textAlign;
+  letter-spacing: 0em;
+  font-variation-settings: 'opsz' auto;
+  color: @color;
+}
+// 滚动条样式（统一规格）：thumb 宽 6px、色 #C9CDD4、距右 4px
+// 轨道宽度 = thumb 宽度 + 留白；留白用 thumb 四周透明边框 + background-clip 实现
+// 四周均留边框（而非仅右侧），可见色块居中，圆角在色块四角完整渲染、不被边框裁切
+.custom-scrollbar(@width: 6px, @gap: 4px, @thumb-color: #c9cdd4, @track-color: transparent) {
+  &::-webkit-scrollbar {
+    width: @width + @gap;
+    height: @width + @gap;
+  }
+  &::-webkit-scrollbar-track {
+    background: @track-color;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: @thumb-color;
+    background-clip: padding-box;
+    border: (@gap / 2) solid transparent;
+    border-radius: 99px;
+  }
+}
+
+//自动布局
+.flex-auto(@direction:row,@justifyContent:center,@alignTtems:center,@gap:16px) {
+  /* 自动布局 */
+  display: flex;
+  flex-direction: @direction;
+  justify-content: @justifyContent;
+  align-items: @alignTtems;
+  gap: @gap;
+}
+.dot() {
+  &::before{
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background-color: @black;
+    margin-right: @space-s;
+    vertical-align: middle;
+  }
+}
+
+// 列表项选中/悬停交互样式（SkillSelect / QuickDataset / AgentSelect 统一规范）
+// 四态：默认(透明边框) → 悬停(灰色背景) → 选中(绿色边框) → 选中+悬停(灰色背景+绿色边框)
+// CSS Module 组件调用: .select-item-interaction()  → 生成 &.selected
+// naive-ui 下拉组件调用: .select-item-interaction(~'.n-base-select-option--selected')
+.select-item-interaction(@selectedClass: ~'.selected') {
+  border: 1px solid transparent;
+  border-radius: @border-radius-large;
+
+  &:hover {
+    background-color: @common-background-color;
+  }
+
+  &@{selectedClass} {
+    background-color: transparent;
+    border-color: @hisense-green;
+
+    &:hover {
+      background-color: @common-background-color;
+    }
+  }
+}

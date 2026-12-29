@@ -1,0 +1,176 @@
+html,
+body,
+#subApp {
+  height: 100%;
+}
+
+// Vant 主题色覆盖：将默认蓝色(#1989fa)改为项目主色(#00AAA6)
+:root {
+  --van-primary-color: @gtm-primary;
+  --van-primary-color-light: #33bbb8;
+  --van-primary-color-dark: #009090;
+  --van-primary-color-faded: rgba(0, 170, 166, 0.1);
+  --van-tab-active-text-color: @hisense-green;
+  --van-tabs-nav-background: transparent;
+}
+
+body {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+
+  /* 分页样式统一在 use-gtm-theme.ts 的 Pagination 主题中配置（选中页无描边） */
+
+  .n-base-selection .n-base-selection--selected {
+    border: 1px solid @hisense-green !important;
+  }
+
+  // 表格设置（Figma table-cell/header、table-cell/text）
+  // 表头：#F2F3F5 / 14px 加粗 text-1 / 行高 22 / 上下 7、左 16 右 4（高 36）
+  .n-data-table .n-data-table-th {
+    padding: 7px 4px 7px 16px;
+    font-weight: 600;
+    line-height: 22px;
+    color: @gtm-text-1;
+    background-color: @gtm-fill-2;
+  }
+
+  // 单元格：14px text-1 / 行高 22 / 上下 9、左右 16（高 40）
+  .n-data-table .n-data-table-td {
+    padding: 9px 16px;
+    line-height: 22px;
+  }
+  // 分页：总数靠左（占满剩余宽度），其余靠右；页码 14px 半粗（Figma pagination）
+  .n-pagination {
+    align-items: center;
+    width: 100%;
+
+    .n-pagination-prefix {
+      flex: 1;
+      font-size: @gtm-font-14;
+      line-height: 22px;
+      color: @gtm-text-1;
+    }
+
+    .n-pagination-item--active {
+      font-weight: 600;
+    }
+  }
+  .n-input,
+  .n-input-focus {
+    --n-box-shadow-focus: 0px 0px 0px 2px rgba(0, 170, 166, 0.1) !important;
+  }
+  .n-select .n-base-selection {
+    --n-box-shadow-active: 0px 0px 0px 2px rgba(0, 170, 166, 0.1) !important;
+    --n-box-shadow-focus: 0px 0px 0px 2px rgba(0, 170, 166, 0.1) !important;
+  }
+  .n-checkbox {
+    --n-box-shadow-focus: unset !important;
+  }
+  /*chatBIWebAnt- 开头的组件按钮样式不能覆盖 */
+  /* 仅作用于 Naive 按钮：原生 button 会继承外层 Naive 组件的 --n-color 被误染色 */
+  button.n-button:not([class*='chatBIWebAnt-']) {
+    background-color: var(--n-color); /* 解决线上样式被覆盖问题 */
+  }
+  /* WebKit 滚动条统一规格：thumb 宽 6px、色 #C9CDD4、距右 4px */
+  ::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+    /* 6px thumb + 4px 右侧留白 */
+  }
+
+  /* WebKit - 滚动条轨道 */
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* WebKit - 滚动条滑块（透明右边框形成 4px 留白） */
+  ::-webkit-scrollbar-thumb {
+    background-color: @fill-4;
+    background-clip: padding-box;
+    border-right: 4px solid transparent;
+    border-radius: 3px;
+  }
+
+  /* Firefox 浏览器 */
+  .scroll-container {
+    scrollbar-width: thin;
+    /* auto | thin | none，控制整体粗细 */
+    scrollbar-color: #888 #f1f1f1;
+    /* 滑块颜色 轨道颜色 */
+  }
+  // 模态框样式覆盖
+  .@{ant-prefix}-modal {
+    .j-modal__fullscreen-button {
+      visibility: hidden;
+    }
+    .@{ant-prefix}-modal-content {
+      border-radius: @radius-m;
+    }
+    .@{ant-prefix}-modal-header {
+      border-radius: @radius-m @radius-m 0 0;
+      border-bottom: none;
+      padding: 21px @radius-l;
+    }
+    .@{ant-prefix}-alert.@{ant-prefix}-alert-warning {
+      background: @light-yellow;
+      border-radius: @radius-m;
+      border: none;
+      line-height: 20px;
+    }
+    .@{ant-prefix}-modal-content .@{ant-prefix}-modal-body {
+      padding: 21px @radius-l;
+    }
+    .@{ant-prefix}-btn {
+      background: @common-light-gray;
+      border-radius: @radius-m;
+      border: none;
+      &:hover {
+        background: @common-gray;
+        color: @black;
+      }
+    }
+    .@{ant-prefix}-btn-primary {
+      background: @hisense-green;
+      &:hover {
+        background: @active-green;
+        color: @white;
+      }
+    }
+  }
+  .common-setting-dialog .@{ant-prefix}-modal-content .@{ant-prefix}-modal-body {
+    padding: 0 @radius-l;
+  }
+
+  // 修复 Select/TreeSelect 清除图标垂直对齐偏移问题
+  .@{ant-prefix}-select-clear {
+    .anticon {
+      vertical-align: 1em !important;
+    }
+  }
+
+  // 报告下载下拉菜单：选项 hover 时圆角 4px
+  .n-dropdown-menu .n-dropdown-option-body--pending::before {
+    border-radius: 4px !important;
+  }
+
+  // 弹窗(NModal card)/抽屉(NDrawer)关闭按钮：仅叉号颜色变化（默认 @text-color-light，悬停黑色），背景保持透明
+  .n-modal .n-card-header__close,
+  .n-drawer .n-drawer-header__close {
+    --n-close-icon-color: @text-color-light;
+    --n-close-icon-color-hover: @black;
+    --n-close-icon-color-pressed: @black;
+    --n-close-color-hover: transparent;
+    --n-close-color-pressed: transparent;
+  }
+}
+
+// Arco 图标基础规则：只引入图标、不引 Arco 全量样式，
+// 图标尺寸依赖 .arco-icon { width: 1em; height: 1em }（由 :size 设置的 font-size 驱动），否则会退回 viewBox 原始尺寸而异常偏大
+.arco-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  fill: none;
+  stroke: currentColor;
+}

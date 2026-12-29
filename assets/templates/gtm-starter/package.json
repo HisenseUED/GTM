@@ -1,0 +1,88 @@
+{
+  "name": "chatbi-web-monorepo",
+  "version": "2.0.8",
+  "private": true,
+  "description": "ChatGPT Web",
+  "author": "GTM",
+  "keywords": [
+    "chatBI-web",
+    "chatBI",
+    "chatbot",
+    "vue"
+  ],
+  "scripts": {
+    "dev": "pnpm dev:web",
+    "dev:web": "pnpm --filter @chatbi/web dev",
+    "dev:mobile": "pnpm --filter @chatbi/mobile dev",
+    "build": "pnpm build:all",
+    "build:web": "pnpm --filter @chatbi/web build:prod",
+    "build:mobile": "pnpm --filter @chatbi/mobile build:prod",
+    "build:all": "pnpm build:web && pnpm build:mobile",
+    "build:all:dev": "pnpm --filter @chatbi/web build:dev && pnpm --filter @chatbi/mobile build:dev",
+    "build:dev": "pnpm build:all:dev",
+    "build:all:test": "pnpm --filter @chatbi/web build:test && pnpm --filter @chatbi/mobile build:test",
+    "build:test": "pnpm build:all:test",
+    "build:prod": "pnpm build:all",
+    "build-checkout": "run-p type-check ",
+    "preview": "pnpm preview:web",
+    "preview:web": "pnpm --filter @chatbi/web preview",
+    "preview:mobile": "pnpm --filter @chatbi/mobile preview",
+    "type-check": "vue-tsc --noEmit",
+    "gen:tokens": "node scripts/gen-gtm-tokens.mjs",
+    "check:tokens": "node scripts/gen-gtm-tokens.mjs --check",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "lint:report": "./scripts/lint_report.sh",
+    "security": "./scripts/lint_security.sh",
+    "bootstrap": "pnpm install && pnpm run common:prepare",
+    "common:cleanup": "rimraf node_modules",
+    "common:prepare": "husky install"
+  },
+  "pnpm": {
+    "overrides": {
+      "lodash-es": "^4.18.0",
+      "micromatch@<4.0.8": "4.0.8",
+      "braces@<3.0.3": "3.0.3",
+      "postcss@<8.4.31": "8.5.9",
+      "yaml@<2.8.3": "2.8.3",
+      "nanoid@>=4.0.0 <5.0.9": "5.1.7",
+      "serialize-javascript@<7.0.5": "7.0.5",
+      "railroad-diagrams": "npm:empty-npm-package@1.0.0",
+      "glob@<9": "9.3.5"
+    }
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/eslint-parser": "^7.28.5",
+    "@commitlint/cli": "^17.4.4",
+    "@commitlint/config-conventional": "^17.4.4",
+    "@eslint/js": "^9.39.2",
+    "@types/node": "^18.14.6",
+    "@typescript-eslint/eslint-plugin": "^8.50.0",
+    "@typescript-eslint/parser": "^8.50.0",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^8.10.2",
+    "eslint-formatter-checkstyle": "^8.40.0",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-prettier": "^3.1.0",
+    "eslint-plugin-promise": "^7.2.1",
+    "eslint-plugin-security": "^3.0.1",
+    "eslint-plugin-vue": "^10.6.2",
+    "husky": "^8.0.3",
+    "lint-staged": "^13.1.2",
+    "naive-ui": "^2.34.3",
+    "npm-run-all": "^4.1.5",
+    "prettier": "^2.4.1",
+    "rimraf": "^4.2.0",
+    "sharp": "^0.35.2",
+    "typescript": "~4.9.5",
+    "vite": "^4.2.0",
+    "vue-eslint-parser": "^10.2.0",
+    "vue-tsc": "^1.2.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,vue}": [
+      "pnpm lint:fix"
+    ]
+  }
+}

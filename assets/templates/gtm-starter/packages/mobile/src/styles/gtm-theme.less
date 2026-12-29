@@ -1,0 +1,27 @@
+// GTM 移动端主题色覆盖（对齐 Figma 主色 primary-5 #22BBB3）
+// 在 gtm-tokens.less 之后注入，Less 同名变量以后定义者为准；仅影响移动端，不影响 Web
+@gtm-primary: @gtm-primary-5;
+@gtm-primary-hover: #1ca39c;
+@gtm-primary-1: #ecf8f8;
+@gtm-primary-bg-5: rgba(34, 187, 179, 0.05);
+@gtm-primary-bg-10: rgba(34, 187, 179, 0.1);
+
+// 0.5px 底部分割线（hairline）：用 1px 伪元素 scaleY(0.5) 绘制。
+// 直接写 border: 0.5px 在非整数 DPR（如 125%/150% 缩放）下会被取整成 0 导致线条消失，
+// 变换后的元素按抗锯齿栅格化，任何 DPR 下都不会丢线。本 mixin 已设 position: relative。
+.hairline-bottom(@color: #e5e6eb) {
+  position: relative;
+
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: @color;
+    transform: scaleY(0.5);
+    transform-origin: 0 100%;
+    content: '';
+    pointer-events: none;
+  }
+}

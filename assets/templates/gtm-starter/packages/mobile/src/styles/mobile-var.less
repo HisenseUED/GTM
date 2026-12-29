@@ -1,0 +1,122 @@
+// Mobile 变量 — 基于 375px 设计稿，直接使用 px
+// postcss-pxtorem (rootValue=37.5) 会自动将 px 转为 rem
+// amfe-flexible 运行时根据屏幕宽度动态缩放
+
+// ===== 字体大小 =====
+@mobile-font-size-xs: 10px; // 辅助文字、标签
+@mobile-font-size-sm: 12px; // 次要文字、说明
+@mobile-font-size-base: 14px; // 正文
+@mobile-font-size-lg: 16px; // 标题
+@mobile-font-size-xl: 18px; // 大标题
+
+// ===== 间距 =====
+@mobile-spacing-xs: 4px;
+@mobile-spacing-s: 6px;
+@mobile-spacing-sm: 8px;
+@mobile-spacing-base: 12px;
+@mobile-spacing-lg: 16px;
+@mobile-spacing-xl: 24px;
+
+// ===== 圆角 =====
+@mobile-border-radius-s: 4px;
+@mobile-border-radius-sm: 6px;
+@mobile-border-radius-md: 8px;
+@mobile-border-radius-base: 12px;
+@mobile-border-radius-lg: 16px;
+
+// ===== 品牌色 =====
+@mobile-primary-color: #22bbb3;
+@mobile-primary-color-dark: #009090;
+
+// ===== 背景色 =====
+@mobile-bg-color: #f0f2f5; // 页面背景
+@mobile-bg-container: #ffffff; // 卡片/容器背景
+@mobile-bg-input: #f0f2f5; // 输入区域背景
+@mobile-bg-secondary: #fafafa;
+@mobile-bg-landscape: #f4f7fb; // 横屏/FlowWrap背景
+@mobile-common-bg-color: #f0f1f1;
+@mobile-common-gray: #c2c6cd;
+
+// ===== 文字色 =====
+@mobile-text-color: #333333;
+@mobile-text-color-regular: #303133; // 常规文字色（MonitorTimeBar）
+@mobile-text-color-secondary: #999da2;
+@mobile-text-color-inverse: #ffffff; // 深色背景上的文字
+@mobile-text-color-light: #4b5563; // 描述文字色（design token: colorTextDescription）
+@mobile-text-color-disabled: #D1D5DB;
+@mobile-text-color-heading: #1a1a1a; // 标题/强调文字色
+@mobile-text-color-title: #1f2329; // 标题文字色（WorkspaceProjectSelector）
+@mobile-text-color-base: #000000; // 基础文字色
+@mobile-text-color-label: #8a8f99; // 标签/辅助文字色
+@mobile-text-color-dark: #1F2937; // 深色强调文字色
+@mobile-text-color-tooltip: #666666; // tooltip说明文字色
+@mobile-info-bg: #F0F4F8; // 信息栏背景色
+@mobile-text-disabled: #c0c4cc; // 禁用文字色
+@mobile-text-color-gray: #515a6e;
+@mobile-text-color-06: rgba(0, 0, 0, 0.6);
+// ===== 边框色 =====
+@mobile-border-color: #e6e8eb;
+@mobile-divider-color: #f0f0f0;
+@mobile-step-text: #92400e; // 步骤/思考文字色（琥珀色）
+@mobile-step-line: #d1d5db; // 时间线虚线
+@mobile-bg-pressed: #f5f7fa; // 按压/激活态背景
+@mobile-bg-active: #f5f5f5; // 按压/激活态背景（浅灰）
+@mobile-pressed-bg: #dde0e3; // 卡片按压态背景
+@mobile-confirm-color: #13bdc0; // 确认操作色
+
+// ===== 消息气泡（design.md D3.4.1 + D5.2）=====
+@mobile-bubble-radius: 16px;
+@mobile-bubble-user-bg: @mobile-primary-color;
+@mobile-bubble-ai-bg: @mobile-bg-container;
+@mobile-bubble-max-width: 300px;
+@mobile-bubble-padding-h: 12px;
+@mobile-bubble-padding-v: 8px;
+
+// ===== 加载动画（design.md D3.4.1 + D5.2）=====
+@mobile-loading-width: 48px;
+@mobile-loading-height: 24px;
+@mobile-loading-dot-size: 8px;
+@mobile-loading-dot-gap: 4px;
+
+// ===== 输入框（design.md D3.5 + D5.2）=====
+@mobile-input-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+@mobile-input-radius: 16px;
+@mobile-input-padding: 12px 16px;
+@mobile-input-max-lines: 3;
+@mobile-send-button-size: 20px;
+
+// ===== 侧边栏（design.md D5.2）=====
+@mobile-sider-width: 240px;
+@mobile-session-item-height: 56px;
+
+// ===== 导航栏 =====
+@mobile-nav-bar-height: 44px;
+
+@mobile-primary-color-light: #c8f4f3; // 浅主色背景（tab card 激活态）
+@mobile-primary-color-bg: #ebfafa; // 极浅主色背景（图表选择器激活态）
+
+// ===== 贡献卡片渐变/边框 =====
+@mobile-contribution-gradient-start: #e6f8f8;
+@mobile-contribution-gradient-end: rgba(230, 248, 248, 0);
+@mobile-contribution-border: #c7f5f5;
+
+// ===== 数据变化色（涨跌/正负贡献） =====
+@mobile-grow-color: #CC2A1C; // 增长/正向贡献
+@mobile-down-color: #246FE7; // 下降/反向贡献
+
+// ===== 状态色 =====
+@mobile-error-color: #ff5959; // 错误状态边框
+@mobile-destructive-color: #fc4f6d; // 删除等破坏性操作
+
+// ===== 数据范围圆点颜色 =====
+@mobile-dot-time: #ed782f;
+@mobile-dot-metric: #fcdcdc;
+// dim 圆点复用 common.less @light-yellow: #fef9c3
+
+// ===== 数据范围胶囊渐变 =====
+@mobile-capsule-gradient: linear-gradient(270deg, #ffffff 0%, #fff2ed 100%);
+@mobile-tag-status-abandon-bg-color: #ececec;
+
+@mobile-font-weight-normal: 400;
+@mobile-font-weight-bold: 500;
+@mobile-font-weight-large: 600;

@@ -1,0 +1,140 @@
+html,
+body,
+#subApp {
+  height: 100%;
+}
+
+// Vant 主题色覆盖：将默认蓝色(#1989fa)改为项目主色(#00AAA6)
+:root {
+  --van-primary-color: #00aaa6;
+  --van-primary-color-light: #33bbb8;
+  --van-primary-color-dark: #009090;
+  --van-primary-color-faded: rgba(0, 170, 166, 0.1);
+  --van-tab-active-text-color: @hisense-green;
+  --van-tabs-nav-background: transparent;
+}
+
+body {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+
+  /* 分页样式由 web 包 use-gtm-theme.ts 的 Pagination 主题统一配置（选中页无描边） */
+
+  .n-base-selection .n-base-selection--selected {
+    border: 1px solid @hisense-green !important;
+  }
+
+  // 表格设置
+  .n-data-table .n-data-table-th {
+    background-color: @common-background-color;
+    line-height: 20px;
+    padding: 14px 16px;
+  }
+
+  .n-data-table .n-data-table-td {
+    line-height: 20px;
+    padding: 14px 16px;
+  }
+  .n-input,
+  .n-input-focus {
+    --n-box-shadow-focus: 0px 0px 0px 2px rgba(0, 170, 166, 0.1) !important;
+  }
+  .n-select .n-base-selection {
+    --n-box-shadow-active: 0px 0px 0px 2px rgba(0, 170, 166, 0.1) !important;
+    --n-box-shadow-focus: 0px 0px 0px 2px rgba(0, 170, 166, 0.1) !important;
+  }
+  .n-checkbox {
+    --n-box-shadow-focus: unset !important;
+  }
+  /*
+   * 仅作用于 naive-ui 按钮（--n-color 为 naive 变量）：解决线上样式被覆盖问题。
+   * 原规则命中所有原生按钮，在无 naive-ui 的移动端会把自定义按钮背景置为透明；chatBIWebAnt- 开头的组件按钮不覆盖
+   */
+  button.n-button:not([class*='chatBIWebAnt-']) {
+    background-color: var(--n-color);
+  }
+  /* WebKit 内核浏览器（Chrome/Safari/Edge）- 滚动条整体 */
+  ::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+    /* 横向滚动条的高度（即粗细），纵向滚动条用 width */
+  }
+
+  /* WebKit - 滚动条轨道 */
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    /* 轨道背景色 */
+    border-radius: 4px;
+    /* 轨道圆角 */
+  }
+
+  /* WebKit - 滚动条滑块 */
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+    /* 滑块背景色 */
+    border-radius: 4px;
+    /* 滑块圆角 */
+  }
+
+  /* WebKit - 滑块hover状态 */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C2C6CD;
+  }
+
+  /* Firefox 浏览器 */
+  .scroll-container {
+    scrollbar-width: thin;
+    /* auto | thin | none，控制整体粗细 */
+    scrollbar-color: #888 #f1f1f1;
+    /* 滑块颜色 轨道颜色 */
+  }
+  // 模态框样式覆盖
+  .@{ant-prefix}-modal {
+    .j-modal__fullscreen-button {
+      visibility: hidden;
+    }
+    .@{ant-prefix}-modal-content {
+      border-radius: @radius-m;
+    }
+    .@{ant-prefix}-modal-header {
+      border-radius: @radius-m @radius-m 0 0;
+      border-bottom: none;
+      padding: 21px @radius-l;
+    }
+    .@{ant-prefix}-alert.@{ant-prefix}-alert-warning {
+      background: @light-yellow;
+      border-radius: @radius-m;
+      border: none;
+      line-height: 20px;
+    }
+    .@{ant-prefix}-modal-content .@{ant-prefix}-modal-body {
+      padding: 21px @radius-l;
+    }
+    .@{ant-prefix}-btn {
+      background: @common-light-gray;
+      border-radius: @radius-m;
+      border: none;
+      &:hover {
+        background: @common-gray;
+        color: @black;
+      }
+    }
+    .@{ant-prefix}-btn-primary {
+      background: @hisense-green;
+      &:hover {
+        background: @active-green;
+        color: @white;
+      }
+    }
+  }
+  .common-setting-dialog .@{ant-prefix}-modal-content .@{ant-prefix}-modal-body {
+    padding: 0 @radius-l;
+  }
+
+  // 修复 Select/TreeSelect 清除图标垂直对齐偏移问题
+  .@{ant-prefix}-select-clear {
+    .anticon {
+      vertical-align: 1em !important;
+    }
+  }
+}

@@ -1,0 +1,244 @@
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC',
+    'Microsoft YaHei', 'HarmonyOS Sans', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#mobileApp {
+  height: 100%;
+}
+
+input,
+textarea,
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+  font-family: inherit;
+}
+
+img {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+// vant Toast 宽度覆盖：默认 70% 在窄屏设备上容易截断长文本
+// :root CSS 变量覆盖 + !important 双保险
+:root {
+  // Toast（Figma Toast轻提示）：深色半透明、圆角 12、14px 白字；最大宽度 272，超出换行
+  --van-toast-max-width: 272px;
+  --van-toast-text-min-width: 0px;
+  --van-toast-background: rgba(29, 33, 41, 0.7);
+  --van-toast-radius: 12px;
+  --van-toast-font-size: 14px;
+  --van-toast-line-height: 20px;
+  --van-toast-icon-size: 24px;
+  --van-toast-text-padding: 16px 24px;
+  --van-toast-default-padding: 16px;
+  // 单行输入框清除按钮 — 对齐设计稿：10px 图标、小标题文字色 #999DA2
+  --van-field-clear-icon-size: 10px;
+  --van-field-clear-icon-color: #999da2;
+}
+
+// 最大宽度含内边距（Vant 默认 content-box 会让总宽超出 272）
+.van-toast {
+  box-sizing: border-box;
+  max-width: 272px !important;
+}
+
+// vant 主题覆盖
+// GTM 顶栏：白底深色图标（Figma 移动端/菜单栏）
+.van-nav-bar {
+  background-color: @gtm-white;
+  .van-nav-bar__content {
+    height: 44px;
+  }
+  .van-nav-bar__left .van-icon,
+  .nav-icon {
+    color: @gtm-text-1;
+  }
+}
+
+// GTM 底部弹窗按钮文字（Figma 16/CN-Medium）
+.gtm-sheet-footer .van-button {
+  font-weight: 500;
+}
+
+// GTM 滚轮选择器（Figma picker）：行高 46、可见 5 行
+// 选中行灰底圆角 + 16 加粗；远离中心的行通过白色渐变遮罩渐隐（0.7 / 0.4）
+.gtm-wheel {
+  --van-picker-background: transparent;
+  --van-picker-option-font-size: 14px;
+  --van-picker-option-text-color: @gtm-text-1;
+  --van-picker-mask-color:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.6) 0,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(255, 255, 255, 0.3) 50%,
+      rgba(255, 255, 255, 0.3) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.6) 0,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(255, 255, 255, 0.3) 50%,
+      rgba(255, 255, 255, 0.3) 100%
+    );
+
+  .van-picker__frame {
+    right: 0;
+    left: 0;
+    z-index: 0;
+    background: @gtm-fill-2;
+    border-radius: @gtm-radius-8;
+  }
+
+  .van-picker-column {
+    position: relative;
+    z-index: 1;
+  }
+
+  .van-picker-column__item--selected {
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
+
+// 1px 边框解决方案
+.border-1px(@color: #eee) {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background-color: @color;
+    transform: scaleY(0.5);
+  }
+}
+
+// 安全区域 mixin
+.safe-area-bottom() {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+// ========== 滚动条自动显隐全局样式 ==========
+// 必须声明在顶层（非嵌套），确保编译后为独立选择器，能正确匹配 shadow DOM 中的滚动条元素
+// 大写 PX 避免 postcss-pxtorem 转换，保持物理像素精度
+
+// 基础类：设置 scrollbar 结构，thumb 默认透明（不可见）
+.auto-scrollbar::-webkit-scrollbar {
+  width: 4PX;
+}
+
+.auto-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.auto-scrollbar::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4PX;
+}
+
+// 滚动状态类：thumb 可见
+.is-scrolling::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+// Arco 图标基础规则：只引入图标、不引 Arco 全量样式，
+// 图标尺寸依赖 .arco-icon { width: 1em; height: 1em }（由 :size 设置的 font-size 驱动），否则会退回 viewBox 原始尺寸而异常偏大
+.arco-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  fill: none;
+  stroke: currentColor;
+}
+
+// 删除确认弹窗（Figma 511:60137 modal-confirm 警告态）：圆角 8、内边距 24 32 32；
+// 标题固定「删除确认」+ 橙色警示图标；按钮右对齐，取消为次要按钮，确定为危险色主要按钮
+.gtm-delete-confirm.van-dialog {
+  width: min(400px, calc(100vw - 48px));
+  padding: 24px 32px 32px;
+  overflow: visible;
+  border-radius: 8px;
+
+  .van-dialog__header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 0 0 16px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    color: @gtm-text-1;
+    text-align: left;
+
+    &::before {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      content: "";
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.33' fill='%23FF7D00'/%3E%3Cpath d='M10 5.8v5.4' stroke='%23fff' stroke-width='1.67' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.2' r='1' fill='%23fff'/%3E%3C/svg%3E") center / 20px no-repeat;
+    }
+  }
+
+  .van-dialog__content {
+    .van-dialog__message {
+      padding: 0;
+      font-size: 14px;
+      line-height: 22px;
+      color: @gtm-text-1;
+      text-align: left;
+    }
+  }
+
+  .van-dialog__footer {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    padding-top: 24px;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .van-dialog__cancel,
+  .van-dialog__confirm {
+    flex: none;
+    width: auto;
+    height: 32px;
+    padding: 0 16px;
+    font-size: 14px;
+    line-height: 22px;
+    border-radius: 4px;
+  }
+
+  .van-dialog__cancel {
+    color: @gtm-text-2;
+    background: @gtm-fill-1;
+    border: 1px solid @gtm-border-3;
+  }
+
+  .van-dialog__confirm,
+  .van-dialog__confirm:active {
+    color: @gtm-white;
+    background: @gtm-danger;
+    border: 1px solid @gtm-danger;
+  }
+}

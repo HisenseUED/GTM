@@ -1,0 +1,107 @@
+// 最低分辨率1280*800，放大网页150%相当于853*533
+@min-screen-width: 853px;
+@min-screen-height: 533px;
+@min-side-menu-width: 48px;
+@min-page-width: calc(@min-screen-width - @min-side-menu-width - (@layout-padding * 2));
+//问答区宽度
+@scroll-width:890px;
+@scroll-width-max: 978px;
+//padding
+@layout-padding: 16px;
+@layout-padding-top: 32px;
+@layout-padding-bottom: 16px;
+@input-min-height: 100px;
+@toggleBtn-width: 36px;
+@space-xx: 26px;
+@space-x: 24px;
+@space-m: 16px;
+@space-s: 8px;
+@space-xs: 4px;
+@space-2s: 6px;
+@space-15: 15px;
+@space-12: 12px;
+@space-11: 11px;
+@space-10: 10px;
+
+//font-size
+@font-5x: 28px;
+@font-4x: 26px;
+@font-3x: 24px;
+@font-2x: 22px;
+@font-x: 20px;
+@font-l: 18px;
+@font-m: 16px;
+@font-s: 14px;
+@font-2s: 12px;
+//colors
+@content-background: #f0f2f5;
+@hisense-green: #00aaa6;
+@white: #ffffff;
+@black: #000000;
+@gray-666: #666666;
+@gray-333: #333333;
+@black-light: #1a1a1a;
+@delete-color: #fc4f6d;
+// 涨跌标准色（设计稿）：上涨红、下跌蓝
+@grow-color: #f53f3f;
+@down-color: #165dff;
+@common-background-color: #f0f1f1;
+@common-gray: #c2c6cd;
+@common-light-gray: #f0f1f1;
+@disabled-color: #c2c2c2;
+@active-green: #08928e;
+@second-green: #96e1df;
+@light-green: #c8f4f3;
+// 主色最浅档 primary-1：选中态底色
+@primary-1: #e8fffb;
+@light-gray: #e6e8eb;
+// 填充色 fill-1：导航等次级容器底色
+@fill-1: #f7f8fa;
+// 填充色 fill-3：图标 hover 圆形底色
+@fill-3: #e5e6eb;
+// 填充色 fill-4：禁用态按钮底色、滚动条 thumb
+@fill-4: #c9cdd4;
+@light-yellow: #fef9c3;
+@info-blue: #2080f0;
+@info-blue-bg: #e6f2ff;
+@light-blue: #e6f2ff;
+// anomaly status colors
+@status-normal-color: #457FF3;
+@status-normal-bg: #dbeafe;
+@status-failed-color: #ED782F;
+@status-failed-bg: #fef9c3;
+@status-abnormal-color: #FC4F6D;
+@status-abnormal-bg: #fcdcdc;
+@status-unknown-color: #8B5CF6;
+@status-unknown-bg: #f3e8ff;
+// 已上线/成功态标签（技能状态、推荐字段时间类）
+@status-success-color: #18be57;
+@status-success-bg: #dcfce7;
+// 系统提醒 alert 容器底色：比 @status-*-bg 更浅，适配大面积背景不刺眼
+@alert-warning-bg: #fffaf0;
+@alert-error-bg: #fef4f5;
+//border-radius
+@radius-l: 16px;
+@radius-m: 8px;
+@radius-s: 4px;
+
+//border
+@border-color: #e4e7ed;
+// @border-primary-color-split: rgba(0, 170, 166, 0.38);
+
+//text
+@text-color: #303133;
+// 文字主色 text-1：发送按钮等强调元素
+@text-1: #1d2129;
+// 文字主体色 text-2：历史列表条目等
+@text-2: #4e5969;
+@text-color-light: #4b5563;
+@text-color-secondary: #999da2;
+// 文字辅助色 text-3：分组标题等
+@text-3: #86909c;
+@text-color-regular: #606266; // 次级文字色（换一批等弱化操作文字）
+//hover
+@bg-gray-light: #f5f6f7; // 浅灰底（列表项 hover 高亮 / 弱化 chip 底色）
+//shadow
+@btn-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.1);
+@box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>ico-back@2x</title>
+    <g id="ico-back" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="矩形" fill="#666666" transform="translate(20, 19) scale(1, -1) translate(-20, -19)" x="18" y="5" width="4" height="28" rx="2"></rect>
+        <path d="M28,12.5918831 C29.1045695,12.5918831 30,13.4873136 30,14.5918831 C30,15.6964526 29.1045695,16.5918831 28,16.5918831 L14,16.5918831 L14,30.5918831 C14,31.6462449 13.1841222,32.5100482 12.1492623,32.5863974 L12,32.5918831 C10.8954305,32.5918831 10,31.6964526 10,30.5918831 L10,14.5918831 C10,13.4873136 10.8954305,12.5918831 12,12.5918831 L28,12.5918831 Z" id="路径" fill="#666666" fill-rule="nonzero" transform="translate(20, 22.5919) scale(1, -1) rotate(-315) translate(-20, -22.5919)"></path>
+    </g>
+</svg>

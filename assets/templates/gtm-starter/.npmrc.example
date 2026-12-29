@@ -1,0 +1,7 @@
+# 复制为 .npmrc 后按公司内网环境填写（本仓库不提供内网地址）
+# 默认 npm 源
+registry=<公司内网 npm 源地址>
+# @jhkfe 内部模块使用私有 npm 仓库下载
+@jhkfe:registry=<公司私有 npm 仓库地址>
+# 与现有 node_modules 的 virtualStoreDirMaxLength 保持一致，避免 pnpm 触发全量重装
+virtual-store-dir-max-length=40

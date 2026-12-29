@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>btn_close_green@2x</title>
+    <g id="btn_close_green" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="矩形" fill="#FFFFFF" fill-rule="nonzero" opacity="0" x="0" y="0" width="32" height="32"></rect>
+        <path d="M27.8350009,14.5 C28.663428,14.5 29.3350009,15.1715729 29.3350009,16 C29.3350009,16.8284271 28.663428,17.5 27.8350009,17.5 L4.5929423,17.5 C3.76451518,17.5 3.0929423,16.8284271 3.0929423,16 C3.0929423,15.1715729 3.76451518,14.5 4.5929423,14.5 L27.8350009,14.5 Z" id="路径-3" fill="#00AAA6" fill-rule="nonzero" transform="translate(16.214, 16) rotate(45) translate(-16.214, -16)"></path>
+        <path d="M27.8350009,14.5 C28.663428,14.5 29.3350009,15.1715729 29.3350009,16 C29.3350009,16.8284271 28.663428,17.5 27.8350009,17.5 L4.5929423,17.5 C3.76451518,17.5 3.0929423,16.8284271 3.0929423,16 C3.0929423,15.1715729 3.76451518,14.5 4.5929423,14.5 L27.8350009,14.5 Z" id="路径-3" fill="#00AAA6" fill-rule="nonzero" transform="translate(16.214, 16) scale(-1, 1) rotate(45) translate(-16.214, -16)"></path>
+    </g>
+</svg>

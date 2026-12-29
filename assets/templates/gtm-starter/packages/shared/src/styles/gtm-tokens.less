@@ -1,0 +1,100 @@
+// GTM 竞价策略助手设计 token（来源：Figma [S]GTM竞价策略助手）
+
+// 主色
+@gtm-primary: #00aaa6;
+@gtm-primary-hover: #08928e;
+@gtm-primary-1: #e8fffb;
+@gtm-primary-disabled: #79ddd1;
+// primary-6 的浅底（PC 的 primary-1）。移动端 primary-1 被主题覆盖为 #ecf8f8，需要这个值时用它
+@gtm-primary-6-bg: #e8fffb;
+// 主色梯度：primary-6 为 PC 主色（同 @gtm-primary）；primary-5 为移动端主色（移动端 gtm-theme.less 将 @gtm-primary 指向它）；primary-3 为浅色渐变端点
+@gtm-primary-6: #00aaa6;
+@gtm-primary-5: #22bbb3;
+@gtm-primary-3: #7fd8d3;
+@gtm-primary-bg-5: rgba(0, 170, 166, 0.05);
+@gtm-primary-bg-10: rgba(0, 170, 166, 0.1);
+
+// 文字
+@gtm-text-1: #1d2129;
+@gtm-text-2: #4e5969;
+@gtm-text-3: #86909c;
+@gtm-text-4: #a9aeb8;
+// 数值强调色（移动端指标卡数值，Figma）
+@gtm-text-strong: #1f2329;
+@gtm-white: #fff;
+
+// 填充
+@gtm-fill-1: #f7f8fa;
+@gtm-fill-2: #f2f3f5;
+@gtm-fill-3: #e5e6eb;
+
+// 线条
+@gtm-border-2: #e5e6eb;
+@gtm-border-3: #c9cdd4;
+
+// 功能色
+@gtm-danger: #f53f3f;
+@gtm-danger-hover: #f76560;
+@gtm-danger-pressed: #cb2634;
+@gtm-danger-bg: #ffece8;
+@gtm-danger-bg-light: #fff5f5;
+@gtm-danger-border-light: #fbaca3;
+@gtm-danger-bg-5: rgba(245, 63, 63, 0.05);
+@gtm-warning: #ff7d00;
+@gtm-warning-border: #ffe4ba;
+@gtm-warning-bg: #fff7e8;
+@gtm-warning-text: #b25f00;
+@gtm-success: #00b42a;
+@gtm-success-text: #009a29;
+@gtm-success-bg: #e8ffea;
+@gtm-success-border: #aff0b5;
+@gtm-link: #165dff;
+@gtm-link-bg: #e8f3ff;
+@gtm-link-border: #bedaff;
+@gtm-purple: #722ed1;
+@gtm-purple-bg: #f5e8ff;
+@gtm-chart-purple: #9462f1;
+
+// 对话区配色（Figma 67:29901 / ChainOfThought，与通用文字色略有差异，保持设计稿原值）
+@gtm-chat-text: #262626;
+@gtm-chat-text-muted: #737373;
+@gtm-chat-text-weak: #a1a1a1;
+@gtm-chat-accent: #009689;
+@gtm-chat-accent-bg: rgba(0, 150, 137, 0.1);
+@gtm-chat-danger: #fb2c36;
+@gtm-gray-6: #6b7280;
+// 图表配色（折线 / 柱 / 饼图系列色与坐标轴线）
+@gtm-chart-1: #22bbb3;
+@gtm-chart-2: #5a75f7;
+@gtm-chart-3: #a87ee3;
+@gtm-chart-4: #80dcf4;
+@gtm-chart-orange: #ff9a2e;
+@gtm-chart-axis-line: #c2c6d1;
+// AI 渐变
+@gtm-ai-gradient: linear-gradient(90deg, rgba(155, 109, 255, 1) 0%, rgba(51, 209, 201, 1) 100%);
+@gtm-ai-summary-bg: linear-gradient(135deg, #eff3fd 16%, #eff1fd 100%);
+@gtm-ai-bg: linear-gradient(135deg, rgba(223, 229, 254, 0.8) 0%, rgba(218, 248, 254, 0.6) 100%);
+
+// 字号
+@gtm-font-12: 12px;
+@gtm-font-14: 14px;
+@gtm-font-16: 16px;
+@gtm-font-20: 20px;
+@gtm-font-24: 24px;
+
+// 圆角
+@gtm-radius-4: 4px;
+@gtm-radius-8: 8px;
+@gtm-radius-12: 12px;
+
+// 阴影
+@gtm-shadow-1: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+@gtm-shadow-2: 0 4px 10px 0 rgba(0, 0, 0, 0.1);
+
+// 布局
+@gtm-sider-width: 260px;
+@gtm-sider-collapsed-width: 60px;
+@gtm-page-padding: 24px;
+@gtm-chat-width: 900px;
+// 对话区最小宽度（含左右内边距各 24，内容区即 752）
+@gtm-chat-min-width: 800px;

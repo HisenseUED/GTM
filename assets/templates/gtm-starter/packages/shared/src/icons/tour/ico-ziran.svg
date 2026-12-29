@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="44px" height="44px" viewBox="0 0 44 44" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>ico-自然语言问数</title>
+    <defs>
+        <linearGradient x1="90.7588662%" y1="20.6041336%" x2="0%" y2="88.28125%" id="linearGradient-1">
+            <stop stop-color="#1AC3C4" offset="0%"></stop>
+            <stop stop-color="#00AAA6" offset="99.9393917%"></stop>
+        </linearGradient>
+        <linearGradient x1="90.7588662%" y1="22.0675956%" x2="0%" y2="86.3754325%" id="linearGradient-2">
+            <stop stop-color="#1AC3C4" offset="0%"></stop>
+            <stop stop-color="#00AAA6" offset="99.9393917%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="1.2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="1-介绍弹窗" transform="translate(-159, -714)">
+            <g id="编组-4" transform="translate(135, 688)">
+                <g id="ico-自然语言问数" transform="translate(26, 30)">
+                    <path d="M10,8 L22,8 C27.5228475,8 32,12.4771525 32,18 L32,26 C32,31.5228475 27.5228475,36 22,36 L3,36 C1.34314575,36 2.02906125e-16,34.6568542 0,33 L0,18 C-6.76353751e-16,12.4771525 4.4771525,8 10,8 Z" id="矩形备份-8" fill="url(#linearGradient-1)" opacity="0.300000012"></path>
+                    <path d="M16,0 L30,0 C35.5228475,-1.01453063e-15 40,4.4771525 40,10 L40,19 C40,24.5228475 35.5228475,29 30,29 L9,29 C7.34314575,29 6,27.6568542 6,26 L6,10 C6,4.4771525 10.4771525,1.01453063e-15 16,0 Z" id="矩形" fill="url(#linearGradient-2)" transform="translate(23, 14.5) scale(-1, 1) translate(-23, -14.5)"></path>
+                    <path d="M15.5,10 L30.5,10 C31.3284271,10 32,10.6715729 32,11.5 C32,12.3284271 31.3284271,13 30.5,13 L15.5,13 C14.6715729,13 14,12.3284271 14,11.5 C14,10.6715729 14.6715729,10 15.5,10 Z" id="矩形" fill="#FFFFFF"></path>
+                    <path d="M15.5,16 L26.5,16 C27.3284271,16 28,16.6715729 28,17.5 C28,18.3284271 27.3284271,19 26.5,19 L15.5,19 C14.6715729,19 14,18.3284271 14,17.5 C14,16.6715729 14.6715729,16 15.5,16 Z" id="矩形备份-10" fill="#FFFFFF"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

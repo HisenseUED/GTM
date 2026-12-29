@@ -1,0 +1,48 @@
+#!/bin/bash
+
+set -x
+set -e
+
+echo $1
+export CUST=$1
+
+TOOL_PATH="$(dirname "$(pwd)")"
+
+cd $TOOL_PATH
+
+export NODE_HOME=/var/node-v20.18.3-linux-x64/
+export PATH=$NODE_HOME/bin:$PATH
+export NODE_PATH=$NODE_HOME/lib/node_modules
+
+if [ -d "$NODE_HOME" ]; then
+    echo "NODE_HOME 目录存在: $NODE_HOME"
+else
+    echo "NODE_HOME 目录不存在: $NODE_HOME"
+    exit 1
+fi
+
+# 打印 Node.js 版本
+echo "Node.js version:"
+node -v
+
+pnpm install
+
+chown -R root:root node_modules/.bin
+chmod 755 -R node_modules/.bin
+# ls -lh node_modules/@esbuild/linux-x64
+# chown -R root:root node_modules/@esbuild/linux-x64/bin
+# chmod 755 -R node_modules/@esbuild/linux-x64/bin
+
+pnpm build:all
+
+mkdir -p $TOOL_PATH/Dockerfile/data
+
+rm -f $TOOL_PATH/Dockerfile/data/jhkOP.tar
+
+tar -cf $TOOL_PATH/Dockerfile/data/jhkOP.tar -C $TOOL_PATH dist
+
+# UT
+# SCRIPT_DIR="$(pwd)/scripts"
+# cd $SCRIPT_DIR
+# chmod +x ./test.sh
+# ./test.sh
