@@ -1,4 +1,4 @@
-# gtm-bidding-prototype · CHANGELOG
+# gtm · CHANGELOG
 ## v1.1.0 · 2026-12-29
 ### 调整
 - `preview.sh` 默认输出静态版预览：构建到 `.preview/site/` 后用静态服务托管，PC 和移动端共用一个端口。原来的 dev 模式改为加 `--dev` 才启用。

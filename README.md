@@ -1,4 +1,4 @@
-# gtm-bidding-prototype
+# gtm
 
 「GTM 竞价策略助手」前端原型 skill：带完整前端框架的可运行 Vue 3 + TypeScript + Vite pnpm monorepo（PC 端 Naive UI + 移动端 Vant 4 + 共用 shared 层）。demo 模式下全部接口返回浏览器内演示数据，无需后端。
 
@@ -8,7 +8,7 @@
 
 ## 安装
 
-把本仓库克隆到 `<工作区>/.kiro/skills/gtm-bidding-prototype/`（目录名需为 `gtm-bidding-prototype`）。
+把本仓库克隆到 `<工作区>/.kiro/skills/gtm/`（目录名需为 `gtm`）。
 
 ## 注意
 
